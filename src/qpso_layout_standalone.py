@@ -1,6 +1,7 @@
 # Copyright (c) 2026 Anthony Oliveira. Licensed under the MIT License.
 # See LICENSE for terms.
 
+from paths import RESULTS, ROOT
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -361,7 +362,7 @@ def run_dataset(db_path, dataset_name, num_wecs=49, num_iter=150, num_population
 
     plt.tight_layout()
     safe_name = dataset_name.lower().replace(' ', '_')
-    out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), f'qpso_layout_{safe_name}.png')
+    out_path = str(RESULTS / f'qpso_layout_{safe_name}.png')
     plt.savefig(out_path, dpi=300, bbox_inches='tight')
     plt.close(fig)
     print(f"[!] Gráfico salvo como '{out_path}'")
@@ -383,11 +384,10 @@ def run_dataset(db_path, dataset_name, num_wecs=49, num_iter=150, num_population
 # =============================================================================
 
 if __name__ == "__main__":
-    script_dir = os.path.dirname(os.path.abspath(__file__))
 
     DATASETS = [
-        {"db": os.path.join(script_dir, "WEC_Sydney_49.db"), "name": "Sydney 49"},
-        {"db": os.path.join(script_dir, "WEC_Perth_49.db"),  "name": "Perth 49"},
+        {"db": str(ROOT / "WEC_Sydney_49.db"), "name": "Sydney 49"},
+        {"db": str(ROOT / "WEC_Perth_49.db"),  "name": "Perth 49"},
     ]
 
     resultados = []

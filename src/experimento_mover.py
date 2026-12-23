@@ -16,6 +16,7 @@ Usage:  python experimento_mover.py [Sydney|Perth] [n_seeds]
 """
 from __future__ import annotations
 
+from paths import ROOT
 import os
 import sys
 import time
@@ -27,7 +28,6 @@ from qpso_continuo import ContinuousQPSO
 from qpso_layout_standalone import carregar_e_treinar_modelo
 from surrogate import MLPEnsembleSurrogate
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 NUM_WECS = 49
 D_MIN = 50.0
 PERCENTIS = [10, 50, 90, 100]
@@ -43,7 +43,7 @@ def _mean_disp(layout, ref):
 
 
 def run(site: str = "Sydney", n_seeds: int = 3):
-    db = os.path.join(SCRIPT_DIR, f"WEC_{site}_49.db")
+    db = str(ROOT / f"WEC_{site}_49.db")
     if not os.path.exists(db):
         print(f"[!] dataset ausente: {db}")
         return

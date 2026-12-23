@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from paths import RESULTS, ROOT
 import json
 import sqlite3
 import statistics
@@ -19,7 +20,6 @@ from qpso_layout_puro_standalone import PureContinuousQPSO_WEC
 from qpso_layout_standalone import ContinuousQPSO_WEC, carregar_e_treinar_modelo
 
 
-BASE_DIR = Path(__file__).resolve().parent
 NUM_WECS = 49
 NUM_RUNS = 10
 SEEDS = list(range(NUM_RUNS))
@@ -227,7 +227,7 @@ def article_bpso_stats(dataset_name):
 
 
 def run_dataset(dataset_name, db_file):
-    db_path = str(BASE_DIR / db_file)
+    db_path = str(ROOT / db_file)
     modelo, layout_base, best_power, r2, mae, _, bounds_min, bounds_max, dataset_X, dataset_y = carregar_e_treinar_modelo(
         db_path,
         NUM_WECS,
@@ -370,8 +370,8 @@ def main():
     ]
     results = [run_dataset(name, db_file) for name, db_file in datasets]
 
-    out_json = BASE_DIR / "tabela_metricas_artigo_pso_qpso.json"
-    out_md = BASE_DIR / "tabela_metricas_artigo_pso_qpso.md"
+    out_json = RESULTS / "tabela_metricas_artigo_pso_qpso.json"
+    out_md = RESULTS / "tabela_metricas_artigo_pso_qpso.md"
     out_json.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
     out_md.write_text(build_markdown(results), encoding="utf-8")
     print(f"JSON salvo em: {out_json}")

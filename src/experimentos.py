@@ -25,6 +25,7 @@ Outputs: experimentos_<site>.json + experimentos_<site>.png + printed table.
 """
 from __future__ import annotations
 
+from paths import RESULTS, ROOT
 import json
 import os
 import sys
@@ -41,7 +42,6 @@ from qpso_continuo import ContinuousQPSO
 from qpso_layout_standalone import carregar_e_treinar_modelo
 from surrogate import MLPEnsembleSurrogate
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 NUM_WECS = 49
 D_MIN = 50.0
 KAPPAS = [0.0, 0.5, 1.0, 2.0, 5.0]
@@ -94,7 +94,7 @@ def _agg(runs):
 
 
 def run(site: str = "Sydney", n_seeds: int = 5):
-    db = os.path.join(SCRIPT_DIR, f"WEC_{site}_49.db")
+    db = str(ROOT / f"WEC_{site}_49.db")
     if not os.path.exists(db):
         print(f"[!] dataset ausente: {db}")
         return
@@ -121,7 +121,7 @@ def run(site: str = "Sydney", n_seeds: int = 5):
               f"rf_gain={a['rf_gain'][0]:+6.2f}% | desloc={a['desloc'][0]:6.1f}m "
               f"nn_norm={a['nn_norm'][0]:.3f} min_dist={a['min_dist'][0]:.1f}m")
 
-    out_json = os.path.join(SCRIPT_DIR, f"experimentos_{site.lower()}.json")
+    out_json = str(RESULTS / f"experimentos_{site.lower()}.json")
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
 
@@ -142,7 +142,7 @@ def run(site: str = "Sydney", n_seeds: int = 5):
     ax[1].set_xlabel("κ (peso do LCB)"); ax[1].set_ylabel("deslocamento médio (m)")
     ax[1].set_title("κ controla o quanto a busca se afasta dos dados?"); ax[1].grid(True, alpha=0.3)
     plt.tight_layout()
-    out_png = os.path.join(SCRIPT_DIR, f"experimentos_{site.lower()}.png")
+    out_png = str(RESULTS / f"experimentos_{site.lower()}.png")
     fig.savefig(out_png, dpi=150, bbox_inches="tight")
     plt.close(fig)
     print(f"\n[!] salvos: {out_json} + {out_png}")

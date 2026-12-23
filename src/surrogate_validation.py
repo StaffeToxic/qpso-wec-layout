@@ -14,6 +14,7 @@ Outputs: surrogate_validation_<site>.png  +  printed metrics.
 """
 from __future__ import annotations
 
+from paths import RESULTS, ROOT
 import os
 import sys
 import time
@@ -29,11 +30,10 @@ from sklearn.model_selection import train_test_split
 from qpso_layout_standalone import carregar_e_treinar_modelo
 from surrogate import MLPEnsembleSurrogate
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
 def run(site: str = "Sydney"):
-    db = os.path.join(SCRIPT_DIR, f"WEC_{site}_49.db")
+    db = str(ROOT / f"WEC_{site}_49.db")
     if not os.path.exists(db):
         print(f"[!] dataset ausente: {db}")
         return
@@ -103,7 +103,7 @@ def run(site: str = "Sydney"):
     ax.legend(fontsize=8); ax.grid(True, alpha=0.3)
 
     plt.tight_layout()
-    out = os.path.join(SCRIPT_DIR, f"surrogate_validation_{site.lower()}.png")
+    out = str(RESULTS / f"surrogate_validation_{site.lower()}.png")
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)
     print(f"\n[!] figura salva: {out}")

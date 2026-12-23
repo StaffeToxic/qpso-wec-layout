@@ -1,6 +1,7 @@
 # Copyright (c) 2026 Anthony Oliveira. Licensed under the MIT License.
 # See LICENSE for terms.
 
+from paths import RESULTS, ROOT
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -399,7 +400,7 @@ class HybridQPSO_WEC:
 
 if __name__ == "__main__":
     NUM_WECS = 49
-    DB_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "WEC_Sydney_49.db")
+    DB_FILE = str(ROOT / "WEC_Sydney_49.db")
     NUM_ITER = 80
     NUM_POPULATION = 30
     MIN_BOIAS = 20
@@ -492,7 +493,7 @@ if __name__ == "__main__":
     ax3.grid(True, alpha=0.3)
 
     plt.tight_layout()
-    out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qpso_enhanced_convergence.png')
+    out_path = str(RESULTS / 'qpso_enhanced_convergence.png')
     plt.savefig(out_path, dpi=300)
     print(f"[!] Gráfico salvo como '{out_path}'")
     print("\n[+] Script concluído com sucesso!")

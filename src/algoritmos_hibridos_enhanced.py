@@ -17,6 +17,7 @@ Usa funções do shared_utils.py para consistência.
 =============================================================================
 """
 
+from paths import RESULTS, ROOT
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -496,7 +497,7 @@ class HybridQPSO_WEC:
 
 if __name__ == "__main__":
     NUM_WECS = 49
-    DB_FILE = "WEC_Sydney_49.db"
+    DB_FILE = str(ROOT / "WEC_Sydney_49.db")
     NUM_ITER = 80
     NUM_POPULATION = 30
     MIN_BOIAS = 20
@@ -570,6 +571,6 @@ if __name__ == "__main__":
     plt.legend()
     plt.grid(True, alpha=0.4)
     plt.tight_layout()
-    plt.savefig("comparativo_hibridos_enhanced.png", dpi=300)
+    plt.savefig(str(RESULTS / "comparativo_hibridos_enhanced.png"), dpi=300)
     print("\n[!] Gráfico salvo como 'comparativo_hibridos_enhanced.png'")
     print("\n[+] Script concluído com sucesso!")

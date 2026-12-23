@@ -11,7 +11,9 @@ Script dedicado para rodar apenas:
 ===============================================================================
 """
 
+from paths import RESULTS, ROOT
 import json
+import os
 import time
 import numpy as np
 import matplotlib.pyplot as plt
@@ -36,7 +38,7 @@ def avaliar_layout_binario(bits, modelo, layout_base, num_wecs):
 
 def main():
     # Configuracao principal
-    db_file = "WEC_Sydney_49.db"
+    db_file = str(ROOT / "WEC_Sydney_49.db")
     num_wecs = 49
     num_iter = 80
     num_particles = 30
@@ -94,7 +96,7 @@ def main():
     print(f"Tempo total:      {elapsed:.2f}s")
 
     # Salvar curva de convergencia
-    out_plot = "qpso_ml_hibrido_convergencia.png"
+    out_plot = str(RESULTS / "qpso_ml_hibrido_convergencia.png")
     plt.figure(figsize=(9, 5))
     plt.plot(hist, color="#d62728", linewidth=2.2, label=f"QPSO-Enhanced ({n_ativas} boias)")
     plt.title("Convergencia - QPSO Hibrido + ML Surrogate", fontsize=12, fontweight="bold")
@@ -108,9 +110,9 @@ def main():
     print(f"[OK] Grafico salvo: {out_plot}")
 
     # Salvar resultado estruturado
-    out_json = "resultado_qpso_ml_hibrido.json"
+    out_json = str(RESULTS / "resultado_qpso_ml_hibrido.json")
     payload = {
-        "dataset": db_file,
+        "dataset": os.path.basename(db_file),
         "num_wecs": num_wecs,
         "num_iter": num_iter,
         "num_particles": num_particles,

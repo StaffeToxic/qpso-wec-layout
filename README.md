@@ -1,5 +1,6 @@
 # Quantum-behaved PSO (QPSO) for Wave Energy Converter (WEC) Layout Optimization
 
+[![Tests](https://github.com/StaffeToxic/qpso-wec-layout/actions/workflows/tests.yml/badge.svg)](https://github.com/StaffeToxic/qpso-wec-layout/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > Released under the [MIT License](LICENSE). If you use this code in academic work, please cite it (see [Citation](#citation)).
@@ -29,20 +30,18 @@ Optimizing the placement of wave energy converters (e.g., 49 or 100 submerged bu
 
 ```text
 qpso-wec-layout/
-├── qpso_continuo.py              # Continuous QPSO core (LCB trust-region, boundary clamping, distance repair)
-├── qpso_discreto.py              # Discrete QPSO core for buoy selection via SHAP-additive surrogate fitness
-├── surrogate.py                  # Smooth MLP ensemble & Random Forest surrogate interfaces
-├── shared_utils.py               # Dataset loading, surrogate training, coordinate handling & SHAP utilities
-├── bench_funcs.py                # Smooth analytical benchmark surfaces for verification without datasets
-├── experimento_consenso.py       # Consensus optimization (min(MLP, RF)) to eliminate surrogate extrapolation mirages
-├── experimento_mover.py          # Continuous repositioning experiments on suboptimal layouts
-├── experimentos.py               # Systematic multi-seed ablation and distance constraint experiments
-├── qpso_continuo_run.py          # End-to-end continuous optimization run on WEC benchmark
-├── qpso_discreto_run.py          # End-to-end discrete buoy selection run on WEC benchmark
-├── test_*.py                     # Comprehensive pytest test suite (23 test cases)
-├── resultado_imgs/               # Visualizations (buoy coordinates, heatmaps, convergence)
-├── resultados_master/            # Aggregated benchmark convergence plots
-└── resultados_todos_datasets/    # Comparative performance plots across sites
+├── src/                          # Optimizers, surrogates and runnable experiments
+│   ├── qpso_continuo.py          # Continuous QPSO core (LCB trust region, boundary clamping, distance repair)
+│   ├── qpso_discreto.py          # Discrete QPSO core for buoy selection via SHAP-additive surrogate fitness
+│   ├── surrogate.py              # Smooth MLP ensemble and Random Forest surrogates
+│   ├── bench_funcs.py            # Analytical benchmark surfaces that need no dataset
+│   ├── experimento_consenso.py   # Consensus optimization (min(MLP, RF)) against surrogate extrapolation
+│   ├── experimento_mover.py      # Continuous repositioning of suboptimal layouts
+│   ├── experimentos.py           # Multi-seed ablation and distance-constraint experiments
+│   └── paths.py                  # Dataset and output locations
+├── tests/                        # pytest suite (23 tests, no dataset required)
+├── docs/                         # Theory notes and comparisons with published work (Portuguese)
+└── results/                      # Committed figures, tables and raw JSON outputs
 ```
 
 ---
@@ -97,13 +96,13 @@ python -m pytest -v
 ### 3. Run Consensus Optimization
 With dataset files in place, execute consensus optimization to test credible buoy repositioning:
 ```bash
-python experimento_consenso.py
+python src/experimento_consenso.py
 ```
 
 ### 4. Validate Surrogates
 Evaluate surrogate fitting ($R^2$ and MAE) across train/test splits:
 ```bash
-python surrogate_validation.py
+python src/surrogate_validation.py
 ```
 
 ---
@@ -113,17 +112,17 @@ python surrogate_validation.py
 ### 1. Credibility Frontier: Eliminating Extrapolation Mirages
 Continuous optimization on single surrogates can lead particles into unphysical predictions. By enforcing consensus between independent models ($\min(\hat{P}_\mathrm{MLP}, \hat{P}_\mathrm{RF})$), gains are verified across both architectures:
 
-![Credibility Frontier](fronteira_credibilidade.png)
+![Credibility Frontier](results/fronteira_credibilidade.png)
 
 ### 2. Multi-Algorithm Convergence Across Sites
 Comparison of hybrid evolutionary and quantum-inspired methods:
 
-![Cross-Dataset Convergence](resultado_imgs/cross_dataset.png)
+![Cross-Dataset Convergence](results/resultado_imgs/cross_dataset.png)
 
 ### 3. Optimized Buoy Positioning
 Example of spatial configuration of 49 WEC buoys under hydrodynamic and spatial boundary constraints:
 
-![WEC Sydney Layout](resultado_imgs/wec_sydney_49_db_boias.png)
+![WEC Sydney Layout](results/resultado_imgs/wec_sydney_49_db_boias.png)
 
 ---
 

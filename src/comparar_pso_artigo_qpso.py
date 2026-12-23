@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from paths import RESULTS, ROOT
 import json
 import os
 import time
@@ -293,9 +294,8 @@ def run_comparison(
     print(f"    QPSO puro - PSO artigo = {diff:+,.2f} W ({diff_pct:+.2f}%)\n")
 
     fig = _plot_comparison(dataset_name, original_power, pso_history, qpso_history, pso_layout, qpso_layout, layout_base)
-    script_dir = os.path.dirname(os.path.abspath(__file__))
     safe_name = dataset_name.lower().replace(" ", "_")
-    out_path = os.path.join(script_dir, f"comparacao_pso_artigo_qpso_{safe_name}.png")
+    out_path = str(RESULTS / f"comparacao_pso_artigo_qpso_{safe_name}.png")
     fig.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
     print(f"[!] Grafico salvo como '{out_path}'")
@@ -317,10 +317,9 @@ def run_comparison(
 
 
 def main():
-    script_dir = os.path.dirname(os.path.abspath(__file__))
     datasets = [
-        {"db": os.path.join(script_dir, "WEC_Sydney_49.db"), "name": "Sydney 49"},
-        {"db": os.path.join(script_dir, "WEC_Perth_49.db"), "name": "Perth 49"},
+        {"db": str(ROOT / "WEC_Sydney_49.db"), "name": "Sydney 49"},
+        {"db": str(ROOT / "WEC_Perth_49.db"), "name": "Perth 49"},
     ]
 
     resultados = []
@@ -342,7 +341,7 @@ def main():
                 f"{r['difference_qpso_minus_pso_w']:>+10,.0f} {r['difference_qpso_minus_pso_pct']:>+8.2f}%"
             )
 
-        out_json = os.path.join(script_dir, "comparacao_pso_artigo_qpso.json")
+        out_json = str(RESULTS / "comparacao_pso_artigo_qpso.json")
         with open(out_json, "w", encoding="utf-8") as f:
             json.dump(resultados, f, indent=2, ensure_ascii=False)
         print(f"\n[!] Resultados salvos em '{out_json}'")
