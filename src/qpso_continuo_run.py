@@ -14,6 +14,7 @@ Usage:  python qpso_continuo_run.py [Sydney|Perth] [kappa]
 """
 from __future__ import annotations
 
+from paths import ROOT
 import os
 import sys
 import time
@@ -25,7 +26,6 @@ from qpso_continuo import ContinuousQPSO
 from qpso_layout_standalone import carregar_e_treinar_modelo
 from surrogate import MLPEnsembleSurrogate
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 D_MIN = 50.0
 NUM_WECS = 49
 
@@ -38,7 +38,7 @@ def _min_dist(layout):
 
 
 def run(site: str = "Sydney", kappa: float = 0.5):
-    db = os.path.join(SCRIPT_DIR, f"WEC_{site}_49.db")
+    db = str(ROOT / f"WEC_{site}_49.db")
     if not os.path.exists(db):
         print(f"[!] dataset ausente: {db}")
         return

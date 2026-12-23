@@ -9,6 +9,7 @@ Os arquivos de imagem e relatorio sao gerados POR ESTE SCRIPT
 apenas com dados da execucao real.
 =============================================================================
 """
+from paths import RESULTS, ROOT
 import os, sys, time, json
 import numpy as np
 import matplotlib
@@ -28,14 +29,15 @@ from algoritmos_hibridos_enhanced import (
 # =============================================================================
 # CONFIG
 # =============================================================================
-DB_PATHS     = ["WEC_Sydney_49.db", "WEC_Perth_49.db"]
+DB_PATHS     = [str(ROOT / "WEC_Sydney_49.db"), str(ROOT / "WEC_Perth_49.db")]
 NUM_WECS     = 49
 NUM_ITER     = 60
 NUM_POP      = 25
 MIN_BOIAS    = 20
-JSON_OUT     = "resultados_hibridos.json"
-IMG_DIR      = "resultado_imgs"
-REPORT_OUT   = "relatorio_resultados.md"
+JSON_OUT     = str(RESULTS / "resultados_hibridos.json")
+IMG_DIR      = "resultado_imgs"  # relative to the report
+IMG_OUT      = RESULTS / IMG_DIR
+REPORT_OUT   = str(RESULTS / "relatorio_resultados.md")
 
 ALGO_COLORS = {
     "QAOA-Hibrido":   "#1f77b4", "QEA-Hibrido":    "#2ca02c",
@@ -147,7 +149,7 @@ def _expand_hist(hist, target):
     return list(np.interp(np.arange(target), x_old, hist))
 
 def generate_images(data):
-    os.makedirs(IMG_DIR, exist_ok=True)
+    os.makedirs(IMG_OUT, exist_ok=True)
     labels = list(ALGO_COLORS.keys())
 
     for dn, dd in data.items():
@@ -166,7 +168,7 @@ def generate_images(data):
         ax.legend(fontsize=8.5, loc="lower right"); ax.grid(alpha=0.4)
         ax.yaxis.set_major_formatter(ticker.FuncFormatter(lambda x,_: f"{x:,.0f}"))
         plt.tight_layout()
-        plt.savefig(f"{IMG_DIR}/{ds}_convergencia.png", dpi=200); plt.close()
+        plt.savefig(f"{IMG_OUT}/{ds}_convergencia.png", dpi=200); plt.close()
 
         # 2. Barras fitness
         fig, ax = plt.subplots(figsize=(11, 5))
@@ -184,7 +186,7 @@ def generate_images(data):
             ax.text(b.get_x()+b.get_width()/2, b.get_height()+max(vals)*0.005,
                     f"{v:,.0f}", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
         plt.tight_layout()
-        plt.savefig(f"{IMG_DIR}/{ds}_fitness.png", dpi=200); plt.close()
+        plt.savefig(f"{IMG_OUT}/{ds}_fitness.png", dpi=200); plt.close()
 
         # 3. Boias ativas
         fig, ax = plt.subplots(figsize=(11, 5))
@@ -203,7 +205,7 @@ def generate_images(data):
             ax.text(b.get_x()+b.get_width()/2, b.get_height()+0.5,
                     str(v), ha="center", va="bottom", fontsize=8.5, fontweight="bold")
         plt.tight_layout()
-        plt.savefig(f"{IMG_DIR}/{ds}_boias.png", dpi=200); plt.close()
+        plt.savefig(f"{IMG_OUT}/{ds}_boias.png", dpi=200); plt.close()
 
         # 4. Multicriterio (eficiencia, tempo, economia)
         fig, ax = plt.subplots(figsize=(10, 5), ncols=3)
@@ -219,7 +221,7 @@ def generate_images(data):
             ax[ci].invert_yaxis()
         fig.suptitle(f"Multi-criterio -- {dn}", fontsize=13, fontweight="bold", y=1.05)
         plt.tight_layout()
-        plt.savefig(f"{IMG_DIR}/{ds}_multicriterio.png", dpi=200,
+        plt.savefig(f"{IMG_OUT}/{ds}_multicriterio.png", dpi=200,
                     bbox_inches="tight"); plt.close()
 
         # 5. Heatmap selecao boias
@@ -236,7 +238,7 @@ def generate_images(data):
         cbar = plt.colorbar(im, ax=ax, shrink=0.8)
         cbar.set_ticks([0,1]); cbar.set_ticklabels(["Removida","Ativa"])
         plt.tight_layout()
-        plt.savefig(f"{IMG_DIR}/{ds}_heatmap.png", dpi=200); plt.close()
+        plt.savefig(f"{IMG_OUT}/{ds}_heatmap.png", dpi=200); plt.close()
 
     # 6. Combinada convergencia
     ncol = len(data)
@@ -254,7 +256,7 @@ def generate_images(data):
         ax.legend(fontsize=8, loc="lower right"); ax.grid(alpha=0.4)
         ax.yaxis.set_major_formatter(ticker.FuncFormatter(lambda x,_: f"{x:,.0f}"))
     plt.tight_layout()
-    plt.savefig(f"{IMG_DIR}/convergencia_todos.png", dpi=200); plt.close()
+    plt.savefig(f"{IMG_OUT}/convergencia_todos.png", dpi=200); plt.close()
 
     # 7. Barras cross-dataset
     fig, axes = plt.subplots(1, 3, figsize=(17, 5))
@@ -278,7 +280,7 @@ def generate_images(data):
             ax.yaxis.set_major_formatter(ticker.FuncFormatter(lambda x,_: f"{x:,.0f}"))
         ax.legend()
     plt.tight_layout()
-    plt.savefig(f"{IMG_DIR}/cross_dataset.png", dpi=200, bbox_inches="tight"); plt.close()
+    plt.savefig(f"{IMG_OUT}/cross_dataset.png", dpi=200, bbox_inches="tight"); plt.close()
 
     print(f"Imagens salvas em {IMG_DIR}/")
 

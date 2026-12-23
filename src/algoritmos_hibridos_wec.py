@@ -18,6 +18,7 @@ Todos rodam exclusivamente sobre layouts de 49 boias via ML Surrogate.
 =============================================================================
 """
 
+from paths import RESULTS, ROOT
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -32,7 +33,7 @@ from sklearn.model_selection import train_test_split
 # ETAPA 1: MODELO SURROGATE (MACHINE LEARNING) - EXCLUSIVO 49 BOIAS
 # =============================================================================
 
-def carregar_e_treinar_modelo(db_path="WEC_Sydney_49.db", num_wecs=49):
+def carregar_e_treinar_modelo(db_path=str(ROOT / "WEC_Sydney_49.db"), num_wecs=49):
     """Treina o modelo surrogate baseado no banco de dados real de 49 boias."""
     print(f"[*] Treinando ML Surrogate ({num_wecs} boias)...")
     if not os.path.exists(db_path):
@@ -310,7 +311,7 @@ class HybridQPSO_WEC:
 # =============================================================================
 if __name__ == "__main__":
     NUM_WECS = 49  # FORÇADO PARA FIXAR APENAS AS DE 49 BOIAS COMO SOLICITADO
-    DB_FILE = "WEC_Sydney_49.db"
+    DB_FILE = str(ROOT / "WEC_Sydney_49.db")
     NUM_ITER = 60
     NUM_POPULATION = 25
     MIN_BOIAS = 20
@@ -361,7 +362,7 @@ if __name__ == "__main__":
     plt.legend()
     plt.grid(True, alpha=0.4)
     plt.tight_layout()
-    plt.savefig("comparativo_algoritmos_hibridos_49.png", dpi=300)
+    plt.savefig(str(RESULTS / "comparativo_algoritmos_hibridos_49.png"), dpi=300)
     print("\n[!] Gráfico de convergência salvo como 'comparativo_algoritmos_hibridos_49.png'")
     
     print("\n[+] Script executado e concluído com sucesso!")

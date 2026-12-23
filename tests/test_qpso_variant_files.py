@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent / "src"
 PURE_FILE = ROOT / "qpso_layout_puro_standalone.py"
 COMPARE_FILE = ROOT / "comparar_pso_artigo_qpso.py"
 

@@ -14,6 +14,7 @@ and the power/efficiency change. Usage: python qpso_discreto_run.py [Sydney|Pert
 """
 from __future__ import annotations
 
+from paths import ROOT
 import os
 import sys
 import time
@@ -24,12 +25,11 @@ from qpso_discreto import DiscreteQPSO
 from qpso_layout_standalone import carregar_e_treinar_modelo
 from qpso_ml_standalone import calcular_contribuicoes_shap
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 NUM_WECS = 49
 
 
 def run(site: str = "Sydney", min_boias: int = 20, wp: float = 0.7, we: float = 0.3):
-    db = os.path.join(SCRIPT_DIR, f"WEC_{site}_49.db")
+    db = str(ROOT / f"WEC_{site}_49.db")
     if not os.path.exists(db):
         print(f"[!] dataset ausente: {db}")
         return

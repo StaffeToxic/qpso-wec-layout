@@ -5,6 +5,7 @@
 Verifica R² e MAE para as 4 combinações:
   2 modelos (Layout=150 árvores, ML/Discreto=100 árvores) × 2 datasets (Sydney, Perth)
 """
+from paths import ROOT
 import os
 import sqlite3
 import numpy as np
@@ -43,7 +44,6 @@ def treinar_e_avaliar(db_path, num_wecs, n_estimators):
     return r2, mae, best_power, len(df)
 
 if __name__ == "__main__":
-    script_dir = os.path.dirname(os.path.abspath(__file__))
 
     configs = [
         {"label": "QPSO Layout Standalone (contínuo)", "n_estimators": 150},
@@ -51,8 +51,8 @@ if __name__ == "__main__":
     ]
 
     datasets = [
-        {"db": os.path.join(script_dir, "WEC_Sydney_49.db"), "name": "Sydney 49"},
-        {"db": os.path.join(script_dir, "WEC_Perth_49.db"),  "name": "Perth 49"},
+        {"db": str(ROOT / "WEC_Sydney_49.db"), "name": "Sydney 49"},
+        {"db": str(ROOT / "WEC_Perth_49.db"),  "name": "Perth 49"},
     ]
 
     print("=" * 90)

@@ -22,6 +22,7 @@ CONCEITO:
 =============================================================================
 """
 
+from paths import RESULTS, ROOT
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -295,7 +296,7 @@ class HybridDiscreteQPSO_WEC:
 
 if __name__ == "__main__":
     NUM_WECS = 49
-    DB_FILE = "WEC_Sydney_49.db"
+    DB_FILE = str(ROOT / "WEC_Sydney_49.db")
     NUM_PARTICLES = 30
     MAX_ITER = 80
     MIN_BOIAS = 25  # Mínimo de boias que devem ficar ativas
@@ -398,12 +399,12 @@ if __name__ == "__main__":
     axes[2].grid(True, linestyle='--', alpha=0.7)
     
     plt.tight_layout()
-    output_img = "qpso_hibrido_discreto_results.png"
+    output_img = str(RESULTS / "qpso_hibrido_discreto_results.png")
     plt.savefig(output_img, dpi=300)
     print(f"\n[!] Gráficos salvos em '{output_img}'")
     
     # --- RELATÓRIO TXT ---
-    report_file = "relatorio_hibrido_discreto.txt"
+    report_file = str(RESULTS / "relatorio_hibrido_discreto.txt")
     with open(report_file, "w", encoding="utf-8") as f:
         f.write("=" * 65 + "\n")
         f.write("RELATÓRIO: QPSO HÍBRIDO DISCRETO + ML SURROGATE\n")

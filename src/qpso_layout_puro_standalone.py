@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from paths import RESULTS, ROOT
 import json
 import math
 import os
@@ -283,9 +284,8 @@ def run_dataset(
     print(f"    Deslocamento medio: {media_desloc:.1f} m\n")
 
     fig = _plot_result(dataset_name, layout_base, gbest_layout, hist_qpso, power_original_rf, deslocamentos)
-    script_dir = os.path.dirname(os.path.abspath(__file__))
     safe_name = dataset_name.lower().replace(" ", "_")
-    out_path = os.path.join(script_dir, f"qpso_layout_puro_{safe_name}.png")
+    out_path = str(RESULTS / f"qpso_layout_puro_{safe_name}.png")
     fig.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
     print(f"[!] Grafico salvo como '{out_path}'")
@@ -305,10 +305,9 @@ def run_dataset(
 
 
 def main():
-    script_dir = os.path.dirname(os.path.abspath(__file__))
     datasets = [
-        {"db": os.path.join(script_dir, "WEC_Sydney_49.db"), "name": "Sydney 49"},
-        {"db": os.path.join(script_dir, "WEC_Perth_49.db"), "name": "Perth 49"},
+        {"db": str(ROOT / "WEC_Sydney_49.db"), "name": "Sydney 49"},
+        {"db": str(ROOT / "WEC_Perth_49.db"), "name": "Perth 49"},
     ]
 
     resultados = []
@@ -329,7 +328,7 @@ def main():
                 f"  {r['dataset']:<15} {r['r2']:>6.4f} {r['power_original']:>14,.0f} "
                 f"{r['power_otimizado']:>15,.0f} {r['ganho_pct']:>+9.2f}% {r['media_desloc']:>7.1f}m"
             )
-        out_json = os.path.join(script_dir, "resultado_qpso_layout_puro.json")
+        out_json = str(RESULTS / "resultado_qpso_layout_puro.json")
         with open(out_json, "w", encoding="utf-8") as f:
             json.dump(resultados, f, indent=2, ensure_ascii=False)
         print(f"\n[!] Resultados salvos em '{out_json}'")
