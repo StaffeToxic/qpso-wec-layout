@@ -13,6 +13,7 @@ Script dedicado para rodar apenas:
 
 from paths import RESULTS, ROOT
 import json
+import os
 import time
 import numpy as np
 import matplotlib.pyplot as plt
@@ -111,7 +112,7 @@ def main():
     # Salvar resultado estruturado
     out_json = str(RESULTS / "resultado_qpso_ml_hibrido.json")
     payload = {
-        "dataset": db_file,
+        "dataset": os.path.basename(db_file),
         "num_wecs": num_wecs,
         "num_iter": num_iter,
         "num_particles": num_particles,

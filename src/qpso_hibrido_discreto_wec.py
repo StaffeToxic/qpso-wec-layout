@@ -409,7 +409,7 @@ if __name__ == "__main__":
         f.write("=" * 65 + "\n")
         f.write("RELATÓRIO: QPSO HÍBRIDO DISCRETO + ML SURROGATE\n")
         f.write("=" * 65 + "\n\n")
-        f.write(f"Arquivo de Dados: {DB_FILE}\n")
+        f.write(f"Arquivo de Dados: {os.path.basename(DB_FILE)}\n")
         f.write(f"Modelo ML: Random Forest (200 árvores)\n")
         f.write(f"R² Score (Validação): {r2:.4f}\n\n")
         f.write(f"--- CONFIGURAÇÃO DO QPSO ---\n")
