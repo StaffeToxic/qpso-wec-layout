@@ -3,7 +3,20 @@
 [![Tests](https://github.com/StaffeToxic/qpso-wec-layout/actions/workflows/tests.yml/badge.svg)](https://github.com/StaffeToxic/qpso-wec-layout/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> Released under the [MIT License](LICENSE). If you use this code in academic work, please cite it (see [Citation](#citation)).
+**Can an optimizer really improve a wave farm, or is it exploiting its own surrogate model?** This project moves 49 wave energy converters with Quantum-behaved PSO and only trusts gains that two independent models agree on.
+
+![Gain by starting layout quality. The single-model gain stays near 5% even for the best layout, while the consensus gain falls to about zero.](results/fronteira_credibilidade.png)
+
+Predicted power gain on the Sydney 49-buoy dataset, by quality of the starting layout:
+
+| Starting layout | MLP optimized alone | Random Forest cross-check | Consensus optimization |
+|---|---:|---:|---:|
+| 10th percentile | +9.90% | +4.39% | **+5.36%** |
+| Median | +7.96% | +1.78% | **+2.71%** |
+| 90th percentile | +5.88% | −0.23% | **+0.87%** |
+| Best in dataset | +4.85% | −1.20% | **+0.10%** |
+
+A single model promises almost 5% over the best known layout, and the second model rejects it. Poor layouts can be improved; no credible gain was found over the best one. These are surrogate predictions, not hydrodynamic simulations. The [theory notes](docs/teoria_qpso_continuo_layout.md) (Portuguese) give the method and the full analysis.
 
 ---
 
@@ -22,7 +35,7 @@ Optimizing the placement of wave energy converters (e.g., 49 or 100 submerged bu
 - Buoys interact hydrodynamically (destructive wave interference and shadow effects reduce aggregate electrical output).
 - High-fidelity computational fluid dynamics (BEM hydrodynamic simulations) require hours to days per layout evaluation.
 - Surrogate modeling (Random Forest and smooth Multi-Layer Perceptron ensembles) allows rapid continuous and discrete search evaluations.
-- To prevent optimization algorithms from exploiting surrogate inaccuracies ("extrapolating into unverified high-power regions"), we introduce **Consensus Optimization** ($\min(\hat{P}_\mathrm{MLP}, \hat{P}_\mathrm{RF})$) and Lower Confidence Bound (LCB) trust regions, ensuring all reported gains are credible by construction.
+- To prevent optimization algorithms from exploiting surrogate inaccuracies ("extrapolating into unverified high-power regions"), we introduce **Consensus Optimization** ($\min(\hat{P}_\mathrm{MLP}, \hat{P}_\mathrm{RF})$) and Lower Confidence Bound (LCB) trust regions, so that a layout scores high only when both models agree.
 
 ---
 
@@ -53,7 +66,8 @@ The experiments utilize benchmark datasets from real-sea hydrodynamic evaluation
 ### Dataset Reference
 The dataset was produced from the wave farm layout benchmark introduced by:
 > Neshat, M., Alexander, B., Sergiienko, N. Y., & Wagner, M. (2020). *Optimisation of Large Wave Farms using a Multi-strategy Evolutionary Framework*. In *Proceedings of the 2020 Genetic and Evolutionary Computation Conference (GECCO '20)*, pp. 1150–1158. DOI: [10.1145/3377930.3390235](https://doi.org/10.1145/3377930.3390235).
-> *(UNVERIFIED: Associated with the "Large-scale Wave Energy Farm" benchmark hosted on public academic repositories such as the UCI Machine Learning Repository or University of Adelaide repository; please check the original publication DOI for updated mirror links).*
+
+The data is available as [Large-scale Wave Energy Farm](https://archive.ics.uci.edu/dataset/882/large+scale+wave+energy+farm) in the UCI Machine Learning Repository.
 
 ### Expected Placement and Format
 Scripts query SQLite database files in the repository root directory with a table named `wec_data`:
@@ -107,24 +121,23 @@ python src/surrogate_validation.py
 
 ---
 
-## Results and Visualizations
+## More Results
 
-### 1. Credibility Frontier: Eliminating Extrapolation Mirages
-Continuous optimization on single surrogates can lead particles into unphysical predictions. By enforcing consensus between independent models ($\min(\hat{P}_\mathrm{MLP}, \hat{P}_\mathrm{RF})$), gains are verified across both architectures:
-
-![Credibility Frontier](results/fronteira_credibilidade.png)
-
-### 2. Multi-Algorithm Convergence Across Sites
+### Multi-Algorithm Convergence Across Sites
 Comparison of hybrid evolutionary and quantum-inspired methods:
 
 ![Cross-Dataset Convergence](results/resultado_imgs/cross_dataset.png)
 
-### 3. Optimized Buoy Positioning
+### Optimized Buoy Positioning
 Example of spatial configuration of 49 WEC buoys under hydrodynamic and spatial boundary constraints:
 
 ![WEC Sydney Layout](results/resultado_imgs/wec_sydney_49_db_boias.png)
 
 ---
+
+## Contributing
+
+Bug reports and new experiments are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Citation
 
